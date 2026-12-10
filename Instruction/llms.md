@@ -238,8 +238,8 @@ Total: 172 models across 17 providers.
 | `Gemini35Flash` | $1.5 | $0.15 | — | $9 |
 | `Gemini35FlashLite` | $0.3 | $0.03 | — | $2.5 |
 | `Gemini38Flash` | $0.75 | $0.075 | — | $3.75 |
-| `Gemini4Argon` | $2 | $0.1 | — | $10 |
-| `Gemini4Carbon` | $2 | $0.1 | — | $10 |
+| `Gemini4Argon` | $4 | $0.2 | — | $20 |
+| `Gemini4Carbon` | $4 | $0.2 | — | $20 |
 | `GeminiEmbedding2` | $0.2 | — | — | $0 |
 | `TextEmbedding004` | $0.025 | — | — | $0 |
 
