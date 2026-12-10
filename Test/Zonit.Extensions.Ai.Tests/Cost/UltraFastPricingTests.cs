@@ -30,14 +30,14 @@ public class UltraFastPricingTests
     {
         var model = (IUltraFast)Activator.CreateInstance(modelType)!;
 
-        model.GetUltraFastInputPrice(Short).Should().Be((decimal)inShort);
-        model.GetUltraFastInputPrice(Long).Should().Be((decimal)inLong);
-        model.GetUltraFastCachedInputPrice(Short).Should().Be((decimal)cachedShort);
-        model.GetUltraFastCachedInputPrice(Long).Should().Be((decimal)cachedLong);
-        model.GetUltraFastCachedInputWritePrice(Short).Should().Be((decimal)writeShort);
-        model.GetUltraFastCachedInputWritePrice(Long).Should().Be((decimal)writeLong);
-        model.GetUltraFastOutputPrice(Short, 1_000).Should().Be((decimal)outShort);
-        model.GetUltraFastOutputPrice(Long, 1_000).Should().Be((decimal)outLong);
+        model.GetUltraFastInputPrice(Short).Should().Be(TestDecimal.From(inShort));
+        model.GetUltraFastInputPrice(Long).Should().Be(TestDecimal.From(inLong));
+        model.GetUltraFastCachedInputPrice(Short).Should().Be(TestDecimal.From(cachedShort));
+        model.GetUltraFastCachedInputPrice(Long).Should().Be(TestDecimal.From(cachedLong));
+        model.GetUltraFastCachedInputWritePrice(Short).Should().Be(TestDecimal.From(writeShort));
+        model.GetUltraFastCachedInputWritePrice(Long).Should().Be(TestDecimal.From(writeLong));
+        model.GetUltraFastOutputPrice(Short, 1_000).Should().Be(TestDecimal.From(outShort));
+        model.GetUltraFastOutputPrice(Long, 1_000).Should().Be(TestDecimal.From(outLong));
     }
 
     [Theory]
@@ -52,8 +52,8 @@ public class UltraFastPricingTests
         var (inputCost, outputCost) = AiCostCalculator.CalculateCosts(
             new Sol61 { Speed = SpeedType.UltraFast }, usage, served);
 
-        inputCost.Value.Should().Be((decimal)input);
-        outputCost.Value.Should().Be((decimal)output);
+        inputCost.Value.Should().Be(TestDecimal.From(input));
+        outputCost.Value.Should().Be(TestDecimal.From(output));
     }
 
     [Fact]

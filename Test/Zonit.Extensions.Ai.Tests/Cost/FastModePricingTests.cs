@@ -77,14 +77,14 @@ public class FastModePricingTests
     {
         var model = (IFast)CreateFast(modelType);
 
-        model.GetFastInputPrice(Short).Should().Be((decimal)shortIn);
-        model.GetFastInputPrice(Long).Should().Be((decimal)longIn);
+        model.GetFastInputPrice(Short).Should().Be(TestDecimal.From(shortIn));
+        model.GetFastInputPrice(Long).Should().Be(TestDecimal.From(longIn));
 
-        model.GetFastOutputPrice(Short, outputTokens: 1_000).Should().Be((decimal)shortOut);
-        model.GetFastOutputPrice(Long, outputTokens: 1_000).Should().Be((decimal)longOut);
+        model.GetFastOutputPrice(Short, outputTokens: 1_000).Should().Be(TestDecimal.From(shortOut));
+        model.GetFastOutputPrice(Long, outputTokens: 1_000).Should().Be(TestDecimal.From(longOut));
 
-        model.GetFastCachedInputPrice(Short).Should().Be((decimal)shortCached);
-        model.GetFastCachedInputPrice(Long).Should().Be((decimal)longCached);
+        model.GetFastCachedInputPrice(Short).Should().Be(TestDecimal.From(shortCached));
+        model.GetFastCachedInputPrice(Long).Should().Be(TestDecimal.From(longCached));
     }
 
     [Fact]

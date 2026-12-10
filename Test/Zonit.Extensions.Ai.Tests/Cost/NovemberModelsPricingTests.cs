@@ -75,8 +75,8 @@ public class NovemberModelsPricingTests
     {
         var model = (ILlm)Activator.CreateInstance(modelType)!;
 
-        model.GetCachedInputWritePrice(100_000).Should().Be((decimal)shortWrite);
-        model.GetCachedInputWritePrice(300_000).Should().Be((decimal)longWrite);
+        model.GetCachedInputWritePrice(100_000).Should().Be(TestDecimal.From(shortWrite));
+        model.GetCachedInputWritePrice(300_000).Should().Be(TestDecimal.From(longWrite));
     }
 
     [Fact]

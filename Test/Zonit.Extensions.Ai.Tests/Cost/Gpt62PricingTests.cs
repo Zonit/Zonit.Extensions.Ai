@@ -31,14 +31,14 @@ public class Gpt62PricingTests
         var model = (ILlm)Activator.CreateInstance(modelType)!;
 
         model.Name.Should().Be(name);
-        model.GetInputPrice(Short).Should().Be((decimal)inShort);
-        model.GetInputPrice(Long).Should().Be((decimal)inLong);
-        model.GetCachedInputPrice(Short).Should().Be((decimal)cachedShort);
-        model.GetCachedInputPrice(Long).Should().Be((decimal)cachedLong);
-        model.GetCachedInputWritePrice(Short).Should().Be((decimal)writeShort);
-        model.GetCachedInputWritePrice(Long).Should().Be((decimal)writeLong);
-        model.GetOutputPrice(Short, 1_000).Should().Be((decimal)outShort);
-        model.GetOutputPrice(Long, 1_000).Should().Be((decimal)outLong);
+        model.GetInputPrice(Short).Should().Be(TestDecimal.From(inShort));
+        model.GetInputPrice(Long).Should().Be(TestDecimal.From(inLong));
+        model.GetCachedInputPrice(Short).Should().Be(TestDecimal.From(cachedShort));
+        model.GetCachedInputPrice(Long).Should().Be(TestDecimal.From(cachedLong));
+        model.GetCachedInputWritePrice(Short).Should().Be(TestDecimal.From(writeShort));
+        model.GetCachedInputWritePrice(Long).Should().Be(TestDecimal.From(writeLong));
+        model.GetOutputPrice(Short, 1_000).Should().Be(TestDecimal.From(outShort));
+        model.GetOutputPrice(Long, 1_000).Should().Be(TestDecimal.From(outLong));
         model.MaxInputTokens.Should().Be(1_050_000);
         model.MaxOutputTokens.Should().Be(128_000);
     }
@@ -52,10 +52,10 @@ public class Gpt62PricingTests
     {
         var model = (ILlm)Activator.CreateInstance(modelType)!;
 
-        model.GetBatchInputPrice(Short).Should().Be((decimal)inShort);
-        model.GetBatchInputPrice(Long).Should().Be((decimal)inLong);
-        model.GetBatchOutputPrice(Short, 1_000).Should().Be((decimal)outShort);
-        model.GetBatchOutputPrice(Long, 1_000).Should().Be((decimal)outLong);
+        model.GetBatchInputPrice(Short).Should().Be(TestDecimal.From(inShort));
+        model.GetBatchInputPrice(Long).Should().Be(TestDecimal.From(inLong));
+        model.GetBatchOutputPrice(Short, 1_000).Should().Be(TestDecimal.From(outShort));
+        model.GetBatchOutputPrice(Long, 1_000).Should().Be(TestDecimal.From(outLong));
     }
 
     [Fact]
@@ -93,12 +93,12 @@ public class Gpt62PricingTests
         var model = (IFast)Activator.CreateInstance(modelType)!;
 
         model.Speed.Should().Be(SpeedType.Standard);
-        model.GetFastInputPrice(Short).Should().Be((decimal)inShort);
-        model.GetFastInputPrice(Long).Should().Be((decimal)inLong);
-        model.GetFastOutputPrice(Short, 1_000).Should().Be((decimal)outShort);
-        model.GetFastOutputPrice(Long, 1_000).Should().Be((decimal)outLong);
-        model.GetFastCachedInputPrice(Short).Should().Be((decimal)cachedShort);
-        model.GetFastCachedInputPrice(Long).Should().Be((decimal)cachedLong);
+        model.GetFastInputPrice(Short).Should().Be(TestDecimal.From(inShort));
+        model.GetFastInputPrice(Long).Should().Be(TestDecimal.From(inLong));
+        model.GetFastOutputPrice(Short, 1_000).Should().Be(TestDecimal.From(outShort));
+        model.GetFastOutputPrice(Long, 1_000).Should().Be(TestDecimal.From(outLong));
+        model.GetFastCachedInputPrice(Short).Should().Be(TestDecimal.From(cachedShort));
+        model.GetFastCachedInputPrice(Long).Should().Be(TestDecimal.From(cachedLong));
     }
 
     // ---- ultrafast: the launch promotion follows the clock ----
@@ -152,12 +152,12 @@ public class Gpt62PricingTests
         const decimal promo = Gpt62UltraFastPromotion.PromotionMultiplier;
         const decimal list = Gpt62UltraFastPromotion.ListMultiplier;
 
-        (model.GetInputPrice(Short) * promo).Should().Be((decimal)promoIn);
-        (model.GetCachedInputPrice(Short) * promo).Should().Be((decimal)promoCached);
-        (model.GetOutputPrice(Short, 1_000) * promo).Should().Be((decimal)promoOut);
-        (model.GetInputPrice(Short) * list).Should().Be((decimal)listIn);
-        (model.GetCachedInputPrice(Short) * list).Should().Be((decimal)listCached);
-        (model.GetOutputPrice(Short, 1_000) * list).Should().Be((decimal)listOut);
+        (model.GetInputPrice(Short) * promo).Should().Be(TestDecimal.From(promoIn));
+        (model.GetCachedInputPrice(Short) * promo).Should().Be(TestDecimal.From(promoCached));
+        (model.GetOutputPrice(Short, 1_000) * promo).Should().Be(TestDecimal.From(promoOut));
+        (model.GetInputPrice(Short) * list).Should().Be(TestDecimal.From(listIn));
+        (model.GetCachedInputPrice(Short) * list).Should().Be(TestDecimal.From(listCached));
+        (model.GetOutputPrice(Short, 1_000) * list).Should().Be(TestDecimal.From(listOut));
     }
 
     [Theory]

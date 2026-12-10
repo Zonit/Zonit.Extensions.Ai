@@ -124,7 +124,7 @@ public class XVoiceTests
         var model = new GrokImagineVideo15Lite { Resolution = resolution, DurationSeconds = 5 };
 
         model.Name.Should().Be("grok-imagine-video-1.5-lite");
-        model.GetVideoGenerationPrice().Should().Be((decimal)fiveSeconds);
+        model.GetVideoGenerationPrice().Should().Be(TestDecimal.From(fiveSeconds));
     }
 
     [Fact]

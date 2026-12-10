@@ -47,18 +47,18 @@ public class LongContextPricingTests
         // the family the old ITextLlm-gated cache path skipped.
         var model = (ILlm)Activator.CreateInstance(modelType)!;
 
-        model.GetInputPrice(Short).Should().Be((decimal)shortIn);
-        model.GetInputPrice(Long).Should().Be((decimal)longIn);
+        model.GetInputPrice(Short).Should().Be(TestDecimal.From(shortIn));
+        model.GetInputPrice(Long).Should().Be(TestDecimal.From(longIn));
 
         // The output rate must follow the INPUT size. A tiny output on a huge
         // prompt is still billed at the long-context rate.
-        model.GetOutputPrice(Short, outputTokens: 1_000).Should().Be((decimal)shortOut);
-        model.GetOutputPrice(Long, outputTokens: 1_000).Should().Be((decimal)longOut);
+        model.GetOutputPrice(Short, outputTokens: 1_000).Should().Be(TestDecimal.From(shortOut));
+        model.GetOutputPrice(Long, outputTokens: 1_000).Should().Be(TestDecimal.From(longOut));
 
         // Called through the interface: proves the model's override dispatches
         // virtually rather than being shadowed by the base-class default.
-        model.GetCachedInputPrice(Short).Should().Be((decimal)shortCached);
-        model.GetCachedInputPrice(Long).Should().Be((decimal)longCached);
+        model.GetCachedInputPrice(Short).Should().Be(TestDecimal.From(shortCached));
+        model.GetCachedInputPrice(Long).Should().Be(TestDecimal.From(longCached));
     }
 
     // ---- Anthropic Haiku 5.5: every rate ×5 past 100K prompt tokens ----
@@ -129,8 +129,8 @@ public class LongContextPricingTests
     {
         var model = (ILlm)Activator.CreateInstance(modelType)!;
 
-        model.GetCachedInputWritePrice(Short).Should().Be((decimal)shortWrite);
-        model.GetCachedInputWritePrice(Long).Should().Be((decimal)longWrite);
+        model.GetCachedInputWritePrice(Short).Should().Be(TestDecimal.From(shortWrite));
+        model.GetCachedInputWritePrice(Long).Should().Be(TestDecimal.From(longWrite));
     }
 
     [Fact]
@@ -231,17 +231,17 @@ public class LongContextPricingTests
     {
         var model = (ILlm)Activator.CreateInstance(modelType)!;
 
-        model.GetInputPrice(Short).Should().Be((decimal)shortIn);
-        model.GetInputPrice(Long).Should().Be((decimal)longIn);
+        model.GetInputPrice(Short).Should().Be(TestDecimal.From(shortIn));
+        model.GetInputPrice(Long).Should().Be(TestDecimal.From(longIn));
 
-        model.GetOutputPrice(Short, outputTokens: 1_000).Should().Be((decimal)shortOut);
-        model.GetOutputPrice(Long, outputTokens: 1_000).Should().Be((decimal)longOut);
+        model.GetOutputPrice(Short, outputTokens: 1_000).Should().Be(TestDecimal.From(shortOut));
+        model.GetOutputPrice(Long, outputTokens: 1_000).Should().Be(TestDecimal.From(longOut));
 
         // Cache reads tier too — the rate xAI publishes for ≥200K prompts is
         // double the short-context one, and long agent loops are exactly where
         // cache reads dominate the bill.
-        model.GetCachedInputPrice(Short).Should().Be((decimal)shortCached);
-        model.GetCachedInputPrice(Long).Should().Be((decimal)longCached);
+        model.GetCachedInputPrice(Short).Should().Be(TestDecimal.From(shortCached));
+        model.GetCachedInputPrice(Long).Should().Be(TestDecimal.From(longCached));
     }
 
     [Fact]
@@ -273,12 +273,12 @@ public class LongContextPricingTests
     {
         var model = (ILlm)Activator.CreateInstance(modelType)!;
 
-        model.GetInputPrice(Short).Should().Be((decimal)shortIn);
-        model.GetInputPrice(Long).Should().Be((decimal)longIn);
-        model.GetOutputPrice(Short, outputTokens: 1_000).Should().Be((decimal)shortOut);
-        model.GetOutputPrice(Long, outputTokens: 1_000).Should().Be((decimal)longOut);
-        model.GetCachedInputPrice(Short).Should().Be((decimal)shortCached);
-        model.GetCachedInputPrice(Long).Should().Be((decimal)longCached);
+        model.GetInputPrice(Short).Should().Be(TestDecimal.From(shortIn));
+        model.GetInputPrice(Long).Should().Be(TestDecimal.From(longIn));
+        model.GetOutputPrice(Short, outputTokens: 1_000).Should().Be(TestDecimal.From(shortOut));
+        model.GetOutputPrice(Long, outputTokens: 1_000).Should().Be(TestDecimal.From(longOut));
+        model.GetCachedInputPrice(Short).Should().Be(TestDecimal.From(shortCached));
+        model.GetCachedInputPrice(Long).Should().Be(TestDecimal.From(longCached));
     }
 
     [Fact]
