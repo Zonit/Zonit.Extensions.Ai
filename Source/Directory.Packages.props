@@ -21,7 +21,7 @@
   <!-- Common Dependencies -->
   <ItemGroup>
     <PackageVersion Include="Scriban" Version="7.6.1" />
-    <PackageVersion Include="Zonit.Extensions" Version="0.2.11" />
+    <PackageVersion Include="Zonit.Extensions" Version="11.0.0-preview.1" />
   </ItemGroup>
   <!-- Source Generators Dependencies -->
   <ItemGroup>

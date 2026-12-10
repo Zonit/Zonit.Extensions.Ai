@@ -19,6 +19,28 @@ in this repository moves together. No Zonit.Extensions.Ai API changes in this re
   no longer declare them (NuGet would prune them with NU1510). Nothing changes for a consumer: the
   types are still there, from `Microsoft.NETCore.App`.
 
+### Zonit.Extensions 0.2.11 → 11.0.0-preview.1
+
+The library uses three value objects from `Zonit.Extensions`: `Asset` (with `Asset.FileName` and
+`Asset.MimeType`), `Price` and `Culture`. None changed shape in a way that touches this library,
+so no Zonit.Extensions.Ai API changed. What a consumer can notice:
+
+- The stable 11.0.0 packages depend on a **prerelease** `Zonit.Extensions` (11.0.0-preview.1).
+- `Zonit.Extensions.Abstractions` is no longer pulled in transitively (the 11.x line has no such
+  package; the 0.2.11 one had no public types). `Diacritics` comes in at 4.2.3 instead of 4.0.17.
+- `Asset.Data` (and the implicit `byte[]` conversion) now returns a **copy** of the payload on every
+  read, so mutating the array no longer changes the asset behind its cached hash. Use `AsSpan()`,
+  `AsMemory()` or `ToStream()` for allocation-free reads. Code in this library reads `.Data` once
+  per request (OpenAI image edits and transcription uploads, xAI transcription, `File` from `Asset`).
+- `Asset.Md5` and `Asset.VerifyMd5` are `[Obsolete]` with diagnostic `ZONIT0001` (MD5 is kept for
+  legacy interop only). This library does not use them.
+- `Culture` works under globalization-invariant mode (`InvariantGlobalization=true`, ICU-less
+  containers); with 0.2.11 the first touch threw `TypeInitializationException`. There,
+  `EnglishName` is `null`, so `TranslatePrompt` names the language by its tag (`"pl-PL"` rather than
+  `"Polish"`); `LanguageCode` is read from the tag, so the language section is still chosen.
+- `Price` gains `ToString(string format)`, and `Price.TryParse` accepts both `,` and `.` as the
+  decimal separator regardless of culture. Cost values are unchanged.
+
 ## 10.22.0 — 2026-11-26
 
 ### Sdk transport (Claude Code CLI): long prompts, isolation, agent tool calls (#32, #33, #34)
