@@ -68,7 +68,7 @@ public static class AiCostCalculator
     /// <param name="inputTokens">Number of input tokens.</param>
     /// <param name="cachedTokens">Number of cached tokens (cheaper).</param>
     /// <param name="cacheWriteTokens">Number of cache-write tokens (typically more expensive than regular input).</param>
-    /// <param name="fastGranted">See <see cref="CalculateCosts"/>.</param>
+    /// <param name="fastGranted">See <see cref="CalculateCosts(ILlm, TokenUsage, bool)"/>.</param>
     /// <returns>Input cost as Price.</returns>
     public static Price CalculateInputCost(
         ILlm llm,
@@ -134,7 +134,7 @@ public static class AiCostCalculator
     /// at 1.5× once input exceeds 272K).
     /// </param>
     /// <param name="outputTokens">Number of output tokens.</param>
-    /// <param name="fastGranted">See <see cref="CalculateCosts"/>.</param>
+    /// <param name="fastGranted">See <see cref="CalculateCosts(ILlm, TokenUsage, bool)"/>.</param>
     /// <returns>Output cost as Price.</returns>
     public static Price CalculateOutputCost(
         ILlm llm,
@@ -169,7 +169,7 @@ public static class AiCostCalculator
     /// </summary>
     /// <param name="llm">The language model used.</param>
     /// <param name="usage">Token usage from the operation.</param>
-    /// <param name="fastGranted">See <see cref="CalculateCosts"/>.</param>
+    /// <param name="fastGranted">See <see cref="CalculateCosts(ILlm, TokenUsage, bool)"/>.</param>
     /// <returns>Total cost as Price.</returns>
     public static Price CalculateCost(ILlm llm, TokenUsage usage, bool fastGranted = true)
     {
