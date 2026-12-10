@@ -569,7 +569,7 @@ public sealed class XProvider : IModelProvider
 
         // Billed per hour of audio; the response reports the duration in seconds.
         var cost = llm is GrokVoiceTranscribe20 stt && result?.Duration is { } seconds
-            ? (decimal)seconds / 3600m * stt.PricePerHour
+            ? seconds / 3600m * stt.PricePerHour
             : 0m;
 
         return new Result<string>
@@ -1434,7 +1434,13 @@ internal sealed class XSttResponse
 {
     public string? Text { get; set; }
     public string? Language { get; set; }
-    public double? Duration { get; set; }
+
+    /// <summary>
+    /// Audio length in seconds. Read as <c>decimal</c> because it only feeds the cost: since
+    /// .NET 11 <c>(decimal)double</c> is exact, so a <c>double</c> here would carry binary noise
+    /// (12.3 → 12.300000000000000710542735760) into the billed amount.
+    /// </summary>
+    public decimal? Duration { get; set; }
 }
 
 // ---- Text-to-speech (/v1/tts) ----

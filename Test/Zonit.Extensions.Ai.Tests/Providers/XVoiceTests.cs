@@ -43,6 +43,20 @@ public class XVoiceTests
     }
 
     [Fact]
+    public async Task Transcribe_BillsAFractionalDurationExactly()
+    {
+        // 36.9 has no exact double. Read through a double, .NET 11's exact (decimal)double
+        // conversion would bill 36.899999999999998578914528480 seconds.
+        Respond("""{"text":"Hi","language":"en","duration":36.9,"words":[]}""", "application/json");
+
+        var audio = new Asset(Encoding.ASCII.GetBytes("RIFF....WAVEfmt "), "clip.wav");
+        var result = await CreateProvider().TranscribeAsync(new GrokVoiceTranscribe20(), audio, "en");
+
+        // 36.9 s / 3600 × $0.10 per hour.
+        result.MetaData.Usage!.InputCost.Value.Should().Be(0.001025m);
+    }
+
+    [Fact]
     public async Task Speech_PostsTheTtsBody_AndReturnsTheAudio()
     {
         Respond(new byte[] { 0xFF, 0xFB, 0x90, 0x00 }, "audio/mpeg");

@@ -41,6 +41,16 @@ so no Zonit.Extensions.Ai API changed. What a consumer can notice:
 - `Price` gains `ToString(string format)`, and `Price.TryParse` accepts both `,` and `.` as the
   decimal separator regardless of culture. Cost values are unchanged.
 
+### .NET 11 runtime: exact `(decimal)double`
+
+On .NET 11 an explicit `double` → `decimal` conversion is exact (`(decimal)0.4` is
+0.4000000000000000222044604925; .NET 10 rounded it to 0.4).
+
+- **Fixed** xAI transcription (`GrokVoiceTranscribe20`) cost: the duration the API reports is now
+  read as `decimal`, so a fractional duration bills exactly (36.9 s at $0.10/h is $0.001025, not
+  $0.0010249999999999999605254036). It was the only such conversion in the library; every other
+  price is `decimal` end to end.
+
 ## 10.22.0 — 2026-11-26
 
 ### Sdk transport (Claude Code CLI): long prompts, isolation, agent tool calls (#32, #33, #34)
