@@ -34,8 +34,14 @@ public class TranslatePromptTests
         return data;
     }
 
+    // The template is a raw string literal, so its line breaks are whatever the source file had
+    // when it was compiled: CRLF in a Windows checkout with core.autocrlf=true. The assertions
+    // are written with "\n", so normalise to hold on every checkout.
+    private static string Render(TranslatePrompt prompt) =>
+        new ScribanPromptRenderer().Render(prompt).ReplaceLineEndings("\n");
+
     private static string Render(string target) =>
-        new ScribanPromptRenderer().Render(new TranslatePrompt { Content = Source, Target = target });
+        Render(new TranslatePrompt { Content = Source, Target = target });
 
     /// <summary>The language section alone: from its heading to the source text.</summary>
     private static string Section(string target)
@@ -122,8 +128,7 @@ public class TranslatePromptTests
     [InlineData("  \n ")]
     public void Notes_WhenEmpty_LeaveNoTrace(string? notes)
     {
-        var text = new ScribanPromptRenderer().Render(
-            new TranslatePrompt { Content = Source, Target = "pl", Notes = notes });
+        var text = Render(new TranslatePrompt { Content = Source, Target = "pl", Notes = notes });
 
         text.Should().NotContain("<author_notes>");
         text.Should().NotContain("Notes from the author");
@@ -133,8 +138,7 @@ public class TranslatePromptTests
     public void Notes_SitBetweenTheRulesAndTheSourceText_AndTheOutputContractStaysLast()
     {
         const string notes = "Price lists and tables are translated too.";
-        var text = new ScribanPromptRenderer().Render(
-            new TranslatePrompt { Content = Source, Target = "pl", Notes = notes }).TrimEnd();
+        var text = Render(new TranslatePrompt { Content = Source, Target = "pl", Notes = notes }).TrimEnd();
 
         text.Should().Contain("# Notes from the author");
         text.Should().Contain("where a note and a rule disagree, the note decides");
