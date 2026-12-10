@@ -3,7 +3,7 @@
 Dated, version-scoped change log. The other guides describe the library as it is *now*; this file
 records *what changed and why*.
 
-## 11.0.0 — unreleased
+## 11.0.0-preview.1 — 2026-12-10
 
 First release of the 11.x line. **`net11.0` only**: the 10.x line stays on `net10.0`. Every package
 in this repository moves together. No Zonit.Extensions.Ai API changes in this release.
