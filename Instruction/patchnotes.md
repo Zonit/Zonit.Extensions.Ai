@@ -3,6 +3,22 @@
 Dated, version-scoped change log. The other guides describe the library as it is *now*; this file
 records *what changed and why*.
 
+## 11.0.0 — unreleased
+
+First release of the 11.x line. **`net11.0` only**: the 10.x line stays on `net10.0`. Every package
+in this repository moves together. No Zonit.Extensions.Ai API changes in this release.
+
+### Breaking: target framework and dependencies
+
+- All packages target `net11.0` (C# 15 by default). A consumer on `net10.0` stays on 10.x.
+- `Microsoft.Extensions.*` floors are 11.0.1 (`Microsoft.Extensions.Http.Resilience` 11.1.0),
+  Scriban 7.6.1. The source generator shipped in `Zonit.Extensions.Ai` is built against Roslyn
+  5.12, so it needs SDK 11.0.100 or newer, which any `net11.0` build needs anyway.
+- `Microsoft.Extensions.Configuration.Abstractions`, `.DependencyInjection.Abstractions`,
+  `.Logging.Abstractions` and `.Options` are part of the net11.0 base framework, so the packages
+  no longer declare them (NuGet would prune them with NU1510). Nothing changes for a consumer: the
+  types are still there, from `Microsoft.NETCore.App`.
+
 ## 10.22.0 — 2026-11-26
 
 ### Sdk transport (Claude Code CLI): long prompts, isolation, agent tool calls (#32, #33, #34)

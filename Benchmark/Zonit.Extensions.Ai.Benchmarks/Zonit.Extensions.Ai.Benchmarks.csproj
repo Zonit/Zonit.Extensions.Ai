@@ -2,10 +2,9 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <LangVersion>latest</LangVersion>
     <IsPackable>false</IsPackable>
 
     <!--
@@ -22,7 +21,7 @@
     <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
     <!-- Concrete DI container, to resolve the real IPromptRenderer (ScribanPromptRenderer
          is internal; DI is the supported way to obtain it). -->
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.8" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>

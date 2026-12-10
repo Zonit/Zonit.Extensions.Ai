@@ -45,7 +45,7 @@ One API covers every provider, every modality, and the agentic stack.
 | **17 providers** | OpenAI · Anthropic · Google · xAI · DeepSeek · Mistral · Groq · Together · Fireworks · Cohere · Perplexity · Alibaba · Baidu · Zhipu · Moonshot · 01.AI · ElevenLabs |
 | **Every modality** | text · structured output (JSON Schema) · images · embeddings · audio transcription · speech / TTS · video · streaming |
 | **Agentic** | typed tools · external MCP servers · parallel tool calls · streaming events · full audit trail |
-| **Production** | token usage and computed cost (including nested) · retry, timeout, circuit-breaker · reasoning and fast modes · AOT- and trim-ready (`net10.0`) |
+| **Production** | token usage and computed cost (including nested) · retry, timeout, circuit-breaker · reasoning and fast modes · AOT- and trim-ready (`net11.0`) |
 | **AI-assistant ready** | ships instructions for **GitHub Copilot, Claude Code and Cursor**; your coding agent learns the library on install ([details](#ai-assistant-ready)) |
 
 ## Table of contents
@@ -88,7 +88,7 @@ One API covers every provider, every modality, and the agentic stack.
   runs also roll up the cost of nested AI calls made inside your tools.
 - **Production resilience.** Retry, timeout and circuit-breaker via
   `Microsoft.Extensions.Http.Resilience`, configurable globally or per provider.
-- **AOT- and trim-ready.** Targets `net10.0` and source-generates the structured-output path. See
+- **AOT- and trim-ready.** Targets `net11.0` and source-generates the structured-output path. See
   [AOT and trimming](#aot-and-trimming) for what is and is not AOT-safe.
 
 ---
@@ -943,7 +943,7 @@ Requests are retried on network errors, timeouts, HTTP 429, and 5xx responses.
 
 ## AOT and trimming
 
-The library targets `net10.0` and is built for Native AOT and trimming. For the documented
+The library targets `net11.0` and is built for Native AOT and trimming. For the documented
 typed-prompt pattern the structured-output path is fully source-generated and runs zero
 reflection: incremental generators emit, at build time, the request JSON Schema and the
 `JsonTypeInfo<T>` for `T` and its whole graph, plus the Scriban property binding. Each provider
@@ -1036,7 +1036,7 @@ Zonit.Extensions.Ai.Prompts         optional ready-made prompts
 
 ## Requirements and license
 
-- **.NET 10.0** (single target framework).
+- **.NET 11.0** (single target framework). The 10.x line stays on `net10.0`.
 - Released under the **MIT License**. See [LICENSE.txt](./LICENSE.txt).
 
 Issues and pull requests are welcome at
