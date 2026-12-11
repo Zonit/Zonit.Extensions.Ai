@@ -136,19 +136,32 @@
         const string BEGIN = "<!-- ZONIT:ai START -->";
         const string END = "<!-- ZONIT:ai END -->";
 
+        // Another project of the same solution may be writing the same file in a parallel build: skip it,
+        // the next build writes it. Never fail the consumer's build over documentation.
         bool WriteIfChanged(string path, string text)
         {
-            string ex = System.IO.File.Exists(path) ? System.IO.File.ReadAllText(path) : null;
-            if (string.Equals(ex, text, System.StringComparison.Ordinal)) return false;
-            System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path));
-            System.IO.File.WriteAllText(path, text);
-            return true;
+            try
+            {
+                string ex = System.IO.File.Exists(path) ? System.IO.File.ReadAllText(path) : null;
+                if (string.Equals(ex, text, System.StringComparison.Ordinal)) return false;
+                System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path));
+                System.IO.File.WriteAllText(path, text);
+                return true;
+            }
+            catch (System.Exception e) when (e is System.IO.IOException || e is System.UnauthorizedAccessException)
+            {
+                Log.LogMessage(Microsoft.Build.Framework.MessageImportance.Low,
+                    "Zonit.Extensions.Ai: skipped " + path + " (" + e.Message + ")");
+                return false;
+            }
         }
 
         bool Inject(string file, string content, string header)
         {
             string block = BEGIN + NL + content.Trim() + NL + END;
-            string ex = System.IO.File.Exists(file) ? System.IO.File.ReadAllText(file) : null;
+            string ex;
+            try { ex = System.IO.File.Exists(file) ? System.IO.File.ReadAllText(file) : null; }
+            catch (System.Exception e) when (e is System.IO.IOException || e is System.UnauthorizedAccessException) { return false; }
             string res;
             if (ex == null)
                 res = (string.IsNullOrEmpty(header) ? "" : header.Trim() + NL + NL) + block + NL;
@@ -183,16 +196,18 @@
         }
         else if (Editor == "cursor")
         {
+            // Descriptions are quoted: a summary holds ': ', which plain YAML rejects. Cursor reads globs as a raw
+            // comma-separated list, so those stay unquoted.
             string dir = System.IO.Path.Combine(ProjectRoot, ".cursor", "rules");
             ch |= WriteIfChanged(System.IO.Path.Combine(dir, "zonit-ai.mdc"),
-                "---" + NL + "description: Zonit.Extensions.Ai: use IAiProvider; install the right provider package" +
+                "---" + NL + "description: \"Zonit.Extensions.Ai: use IAiProvider; install the right provider package\"" +
                 NL + "alwaysApply: true" + NL + "---" + NL + NL + umbrella + NL);
             foreach (var d in Docs)
             {
                 string glob = d.GetMetadata("Glob");
                 if (string.IsNullOrEmpty(glob)) continue;
                 string body = System.IO.File.ReadAllText(System.IO.Path.Combine(DocsDir, d.ItemSpec + ".md"));
-                string front = "---" + NL + "description: " + d.GetMetadata("Summary") + NL +
+                string front = "---" + NL + "description: \"" + d.GetMetadata("Summary").Replace("\"", "'") + "\"" + NL +
                                "globs: " + glob + NL + "alwaysApply: false" + NL + "---" + NL + NL;
                 ch |= WriteIfChanged(System.IO.Path.Combine(dir, "zonit-ai-" + d.ItemSpec + ".mdc"), front + body);
             }
