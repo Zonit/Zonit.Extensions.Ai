@@ -10,7 +10,7 @@
     <VersionPrefix>11.0.0</VersionPrefix>
     <!-- The 11.x packages ship as previews until consumers run on .NET 11, then go stable together:
          comment the suffix out for the stable 11.0.0. -->
-    <VersionSuffix>preview.1</VersionSuffix>
+    <VersionSuffix>preview.2</VersionSuffix>
     <Authors>Zonit</Authors>
     <Company>Zonit</Company>
     <Product>Zonit.Extensions.Ai</Product>
