@@ -44,6 +44,7 @@ namespace Zonit.Extensions.Ai.Anthropic;
 /// too.
 /// </para>
 /// </remarks>
+[Obsolete("Claude Sonnet 5.5 is superseded by Sonnet56 (claude-sonnet-5-6) at the same price. Still functional, but Anthropic will retire older models. Note Sonnet 5.6 has no tool-step reasoning (between_tools returns a 400): use Reason = Low instead, and its default effort is medium, not high.")]
 public class Sonnet55 : AnthropicToolStepReasoningBase<Sonnet55.ReasonType>, IAgentLlm
 {
     /// <summary>

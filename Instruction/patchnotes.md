@@ -3,9 +3,31 @@
 Dated, version-scoped change log. The other guides describe the library as it is *now*; this file
 records *what changed and why*.
 
-## 11.0.0-preview.2 — 2026-12-11
+## 11.0.0-preview.2 — 2026-12-21
 
-AI-assistant instructions only; no API change.
+### New models: Claude Opus 5.6 and Claude Sonnet 5.6
+
+- `Opus56` (`claude-opus-5-6`): $4 / $20 per MTok, cache write $5 (5 min) / $8 (1 h), cache read $0.20.
+  1M context, 128K output. Thinking is always on (no `ReasonType.None`), default effort `medium`;
+  forced `tool_choice`, sampling parameters and prefill are rejected, as on `Opus55`. No fast mode on
+  the Claude API (Anthropic offers it only on Google-managed Vertex AI), so the class has no `Speed`.
+- `Sonnet56` (`claude-sonnet-5-6`): $2 / $10 per MTok, cache write $2.50 / $4, cache read $0.10.
+  1M context, 128K output. Thinking is always on and the default effort drops to `medium` (Sonnet 5.5:
+  `high`). **No tool-step reasoning**: `thinking.type = "between_tools"` returns a 400, so the class
+  has no `ToolStepReasoning`; use `ReasonType.Low` instead.
+- Both: the `output-300k-2026-03-24` Batch API beta has no effect (batch output stays at 128K), and
+  a thinking block replayed after an edited earlier turn returns a 400 (the agent loop already
+  replays the assistant content unchanged).
+
+### Obsolete
+
+- `Sonnet55` is marked `[Obsolete]` (superseded by `Sonnet56` at the same price). `Opus55` is **not**:
+  it stays the Opus with fast mode on the Claude API.
+- The `[Obsolete]` messages of older Opus and Sonnet models, and the examples in the guides, now point
+  at `Opus56` / `Sonnet56`.
+
+### AI-assistant instructions
+
 
 - The Cursor rules are valid YAML: their descriptions are quoted (a summary with `: ` broke the
   frontmatter).

@@ -52,10 +52,10 @@ nothing reaches the model unless you add it, and there is no positional overload
 `tools` / `mcps` / `context` — that lives only on the builder.
 
 ```csharp
-var quick  = await ai.GenerateAsync(new Opus55(), "summarise this", ct);              // 1
-await foreach (var t in ai.StreamAsync(new Opus55(), "tell me a story", ct))          // 2
+var quick  = await ai.GenerateAsync(new Opus56(), "summarise this", ct);              // 1
+await foreach (var t in ai.StreamAsync(new Opus56(), "tell me a story", ct))          // 2
     Console.Write(t);
-var answer = await ai.Agent(new Opus55(), prompt).AddTool<SearchTool>().RunAsync(ct); // 3
+var answer = await ai.Agent(new Opus56(), prompt).AddTool<SearchTool>().RunAsync(ct); // 3
 ```
 
 > **Do not reach for (2) because the output is large.** Streaming is about *display*, not capacity.
@@ -144,7 +144,7 @@ await foreach (var chunk in ai.StreamAsync(new GPT5(), "Tell me a story", ct))
     Console.Write(chunk);
 
 // Multi-turn chat without tools (chat.md)
-Result<string> reply = await ai.ChatAsync(new Sonnet55(), systemPrompt, history, ct);
+Result<string> reply = await ai.ChatAsync(new Sonnet56(), systemPrompt, history, ct);
 
 // Image. Returns Result<Asset>; bytes in .Value.Data. Needs an image provider (providers.md).
 var img = await ai.GenerateAsync(

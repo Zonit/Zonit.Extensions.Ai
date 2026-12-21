@@ -18,18 +18,32 @@ public class ModelGuardrailTests
     public void ToolStepReasoning_IsOffByDefault_AndCapsReasonAtHigh()
     {
         // between_tools at xhigh / max is a 400; the attribute drives analyzer ZAI001.
+#pragma warning disable CS0618 // Sonnet55 is superseded but keeps its guardrails
         new Sonnet55().ToolStepReasoning.Should().BeFalse();
 
         var attribute = typeof(Sonnet55).GetProperty(nameof(Sonnet55.ToolStepReasoning))!
             .GetCustomAttribute<CapsReasonAttribute>();
+#pragma warning restore CS0618
         attribute.Should().NotBeNull();
         attribute!.MaxEffort.Should().Be(ReasoningEffort.High);
     }
 
+    [Fact]
+    public void Sonnet56_HasNoToolStepReasoning_AndOpus56_HasNoFastMode()
+    {
+        // between_tools is a 400 on Sonnet 5.6; fast mode is not on the Claude API for Opus 5.6.
+        typeof(Sonnet56).GetProperty("ToolStepReasoning").Should().BeNull();
+        typeof(IFast).IsAssignableFrom(typeof(Opus56)).Should().BeFalse();
+    }
+
     [Theory]
     // thinking: disabled is a 400 on these models, so "None" must not exist.
+    [InlineData(typeof(Opus56.ReasonType))]
+    [InlineData(typeof(Sonnet56.ReasonType))]
     [InlineData(typeof(Opus55.ReasonType))]
+#pragma warning disable CS0618
     [InlineData(typeof(Sonnet55.ReasonType))]
+#pragma warning restore CS0618
     [InlineData(typeof(Fable5.ReasonType))]
     [InlineData(typeof(Fable51.ReasonType))]
     [InlineData(typeof(Mythos5.ReasonType))]
@@ -59,8 +73,12 @@ public class ModelGuardrailTests
 #pragma warning restore CS0618
 
     [Theory]
+    [InlineData(typeof(Opus56))]
+    [InlineData(typeof(Sonnet56))]
     [InlineData(typeof(Opus55))]
+#pragma warning disable CS0618
     [InlineData(typeof(Sonnet55))]
+#pragma warning restore CS0618
     [InlineData(typeof(Fable51))]
     [InlineData(typeof(Mythos51))]
     [InlineData(typeof(Fable52))]

@@ -7,7 +7,7 @@
 > A `⚠️` next to a class marks a model declared `[Obsolete]` (deprecated / being
 > retired) — see the Deprecated models section at the end for the reason.
 
-Total: 172 models across 17 providers.
+Total: 174 models across 17 providers.
 
 ## Alibaba
 
@@ -51,10 +51,12 @@ Total: 172 models across 17 providers.
 | `Opus48` ⚠️ | `claude-opus-4-8` | 1,000,000 | 128,000 | Text, Image → Text | chat, agent, reasoning, fast | WebSearch, MCP |
 | `Opus5` ⚠️ | `claude-opus-5` | 1,000,000 | 128,000 | Text, Image → Text | chat, agent, reasoning, fast | WebSearch, MCP |
 | `Opus55` | `claude-opus-5-5` | 1,000,000 | 128,000 | Text, Image → Text | chat, agent, reasoning, fast | WebSearch, MCP |
+| `Opus56` | `claude-opus-5-6` | 1,000,000 | 128,000 | Text, Image → Text | chat, agent, reasoning | WebSearch, MCP |
 | `Sonnet45` ⚠️ | `claude-sonnet-4-5-20250929` | 200,000 | 64,000 | Text, Image → Text | chat, agent | WebSearch, MCP |
 | `Sonnet46` ⚠️ | `claude-sonnet-4-6` | 1,000,000 | 64,000 | Text, Image → Text | chat, agent, reasoning | WebSearch, MCP |
 | `Sonnet5` ⚠️ | `claude-sonnet-5` | 1,000,000 | 128,000 | Text, Image → Text | chat, agent, reasoning | WebSearch, MCP |
-| `Sonnet55` | `claude-sonnet-5-5` | 1,000,000 | 128,000 | Text, Image → Text | chat, agent, reasoning | WebSearch, MCP |
+| `Sonnet55` ⚠️ | `claude-sonnet-5-5` | 1,000,000 | 128,000 | Text, Image → Text | chat, agent, reasoning | WebSearch, MCP |
+| `Sonnet56` | `claude-sonnet-5-6` | 1,000,000 | 128,000 | Text, Image → Text | chat, agent, reasoning | WebSearch, MCP |
 
 ### Pricing — USD / 1M tokens
 
@@ -74,10 +76,12 @@ Total: 172 models across 17 providers.
 | `Opus48` | $5 | $0.5 | $6.25 | $25 |
 | `Opus5` | $5 | $0.5 | $6.25 | $25 |
 | `Opus55` | $4 | $0.2 | $5 | $20 |
+| `Opus56` | $4 | $0.2 | $5 | $20 |
 | `Sonnet45` | $3 | $0.3 | $3.75 | $15 |
 | `Sonnet46` | $3 | $0.3 | $3.75 | $15 |
 | `Sonnet5` | $2 | $0.2 | $2.5 | $10 |
 | `Sonnet55` | $2 | $0.1 | $2.5 | $10 |
+| `Sonnet56` | $2 | $0.1 | $2.5 | $10 |
 
 ## Baidu
 
@@ -564,14 +568,15 @@ These carry `[Obsolete]` in the SDK — avoid in new code; they may stop working
 | Provider | Class | Model name | Reason |
 | :--- | :--- | :--- | :--- |
 | Anthropic | `Haiku45` | `claude-haiku-4-5-20251001` | Claude Haiku 4.5 is superseded by Haiku55 (claude-haiku-5-5), about 10× cheaper up to 100K prompt tokens ($0.10 / $0.50 per MTok). Still functional, but Anthropic will retire older models. Note Haiku 5.5 rejects temperature / top_p and thinks by default (this SDK disables it while Reason is unset). |
-| Anthropic | `Opus45` | `claude-opus-4-5-20251101` | Claude Opus 4.5 (legacy budget_tokens thinking) is deprecated — Anthropic retires it from the Claude API on 22 January 2027. Migrate to Opus55 (claude-opus-5-5). Note Opus 5.5 cannot disable thinking and rejects a forced tool_choice. |
-| Anthropic | `Opus46` | `claude-opus-4-6` | Claude Opus 4.6 is being phased out — migrate to Opus55 (claude-opus-5-5). Still functional, but Anthropic will retire older models. |
-| Anthropic | `Opus47` | `claude-opus-4-7` | Claude Opus 4.7 is being phased out — migrate to Opus55 (claude-opus-5-5). Still functional, but Anthropic will retire older models. |
-| Anthropic | `Opus48` | `claude-opus-4-8` | Claude Opus 4.8 is being phased out — migrate to Opus55 (claude-opus-5-5), which is cheaper on every rate. Still functional, but Anthropic will retire older models. |
-| Anthropic | `Opus5` | `claude-opus-5` | Claude Opus 5 is superseded by Opus55 (claude-opus-5-5), which is cheaper on every rate ($4 / $20 per MTok). Still functional, but Anthropic will retire older models. Note Opus 5.5 cannot disable thinking and rejects a forced tool_choice. |
-| Anthropic | `Sonnet45` | `claude-sonnet-4-5-20250929` | Claude Sonnet 4.5 (legacy budget_tokens thinking) is deprecated — Anthropic retires it from the Claude API on 30 November 2026. Migrate to Sonnet55 (claude-sonnet-5-5, adaptive thinking). |
-| Anthropic | `Sonnet46` | `claude-sonnet-4-6` | Claude Sonnet 4.6 is being phased out — migrate to Sonnet55 (claude-sonnet-5-5). Still functional, but Anthropic will retire older models. |
-| Anthropic | `Sonnet5` | `claude-sonnet-5` | Claude Sonnet 5 is superseded by Sonnet55 (claude-sonnet-5-5) at the same price. Still functional, but Anthropic will retire older models. Note Sonnet 5.5 cannot disable thinking and rejects a forced tool_choice. |
+| Anthropic | `Opus45` | `claude-opus-4-5-20251101` | Claude Opus 4.5 (legacy budget_tokens thinking) is deprecated — Anthropic retires it from the Claude API on 22 January 2027. Migrate to Opus56 (claude-opus-5-6). Note Opus 5.6 cannot disable thinking and rejects a forced tool_choice. |
+| Anthropic | `Opus46` | `claude-opus-4-6` | Claude Opus 4.6 is being phased out — migrate to Opus56 (claude-opus-5-6). Still functional, but Anthropic will retire older models. |
+| Anthropic | `Opus47` | `claude-opus-4-7` | Claude Opus 4.7 is being phased out — migrate to Opus56 (claude-opus-5-6). Still functional, but Anthropic will retire older models. |
+| Anthropic | `Opus48` | `claude-opus-4-8` | Claude Opus 4.8 is being phased out — migrate to Opus56 (claude-opus-5-6), which is cheaper on every rate. Still functional, but Anthropic will retire older models. |
+| Anthropic | `Opus5` | `claude-opus-5` | Claude Opus 5 is superseded by Opus56 (claude-opus-5-6), which is cheaper on every rate ($4 / $20 per MTok). Still functional, but Anthropic will retire older models. Note Opus 5.6 cannot disable thinking and rejects a forced tool_choice. |
+| Anthropic | `Sonnet45` | `claude-sonnet-4-5-20250929` | Claude Sonnet 4.5 (legacy budget_tokens thinking) is deprecated — Anthropic retires it from the Claude API on 30 November 2026. Migrate to Sonnet56 (claude-sonnet-5-6, adaptive thinking). |
+| Anthropic | `Sonnet46` | `claude-sonnet-4-6` | Claude Sonnet 4.6 is being phased out — migrate to Sonnet56 (claude-sonnet-5-6). Still functional, but Anthropic will retire older models. |
+| Anthropic | `Sonnet5` | `claude-sonnet-5` | Claude Sonnet 5 is superseded by Sonnet56 (claude-sonnet-5-6) at the same price. Still functional, but Anthropic will retire older models. Note Sonnet 5.6 cannot disable thinking and rejects a forced tool_choice. |
+| Anthropic | `Sonnet55` | `claude-sonnet-5-5` | Claude Sonnet 5.5 is superseded by Sonnet56 (claude-sonnet-5-6) at the same price. Still functional, but Anthropic will retire older models. Note Sonnet 5.6 has no tool-step reasoning (between_tools returns a 400): use Reason = Low instead, and its default effort is medium, not high. |
 | ElevenLabs | `ElevenTurboV2` | `eleven_turbo_v2` | ElevenLabs has deprecated eleven_turbo_v2 in favour of ElevenFlashV2 (eleven_flash_v2), which is faster and cheaper per character. Still functional for now. |
 | ElevenLabs | `ElevenTurboV2_5` | `eleven_turbo_v2_5` | ElevenLabs has deprecated eleven_turbo_v2_5 in favour of ElevenFlashV2_5 (eleven_flash_v2_5), which is faster and cheaper per character. Still functional for now. |
 | Google | `Gemini15Pro` | `gemini-1.5-pro` | gemini-1.5-pro was shut down by Google on 2025-09-29 — requests fail. Migrate to Gemini31Pro (gemini-3.1-pro-preview). |

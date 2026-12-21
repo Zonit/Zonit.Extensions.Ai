@@ -21,7 +21,7 @@ the compiler stops you from, for example, asking an embedding model to generate 
 Concrete model classes live in the provider package under its `Llm/` folder. Use IntelliSense;
 do not invent or memorise model names, because they change every release. Verified examples at
 the time of writing: OpenAI `Sol62`, `Astra62`, `Terra61`, `Luna6`, `GPTImage26Flare`, `TextEmbedding3Large`,
-`GPTTranscribe`; Anthropic `Sonnet55`, `Opus55`, `Haiku55`, `Fable52`; Google `Gemini38Flash`,
+`GPTTranscribe`; Anthropic `Sonnet56`, `Opus56`, `Haiku55`, `Fable52`; Google `Gemini38Flash`,
 `Gemini4Argon`, `Gemini4Carbon`; xAI `Grok47`. For the capability each package provides,
 see [`providers.md`](./providers.md).
 
@@ -269,7 +269,7 @@ is a compile-time error). OpenAI GPT-5.0–5.5 / o-series use `OpenAiReasonEffor
 (none/low/medium/high); GPT-5.6 (Sol / Terra / Luna), GPT-5.6 Cyber, GPT-6 Sol and GPT-6 Luna use
 `OpenAiReasonEffortExtended`, which adds `Xhigh` and `Max`; GPT-6 / GPT-6.2 Astra and GPT-6.1 / GPT-6.2 Sol, which
 always reason, use `OpenAiReasonEffortAlwaysOn` (no `None`). Anthropic, Google and xAI models carry
-a nested `ReasonType` per model (e.g. `Opus55.ReasonType`, `Grok47.ReasonType`).
+a nested `ReasonType` per model (e.g. `Opus56.ReasonType`, `Grok47.ReasonType`).
 
 ```csharp
 var r = await ai.GenerateAsync(
@@ -310,6 +310,9 @@ and the natural choice for price-sensitive tool loops. Today only Claude Sonnet 
 (Anthropic wire value `thinking.type = "between_tools"`); every other Claude model answers it with a
 400, so it is not exposed on them.
 
+Its successor, Claude Sonnet 5.6 (`Sonnet56`), dropped it: `between_tools` returns a 400 there too.
+Moving a tool-step loop to `Sonnet56` means adaptive thinking at `ReasonType.Low`.
+
 It is a separate switch, **off by default** — the model thinks normally unless you turn it on.
 `Reason` keeps its meaning: with the switch off it is the adaptive-thinking level, with it on it is
 the effort of the tool-step reasoning.
@@ -336,11 +339,11 @@ rather than a 400 at runtime:
 
 | Setting | Models | Why |
 | :--- | :--- | :--- |
-| `ReasonType.None` | `Opus55`, `Sonnet55`, `Fable5`, `Fable51`, `Fable52`, `Mythos5`, `Mythos51`, `Mythos52` | Thinking cannot be disabled (`thinking: disabled` → 400). Leave `Reason` null for the server default. |
+| `ReasonType.None` | `Opus56`, `Sonnet56`, `Opus55`, `Sonnet55`, `Fable5`, `Fable51`, `Fable52`, `Mythos5`, `Mythos51`, `Mythos52` | Thinking cannot be disabled (`thinking: disabled` → 400). Leave `Reason` null for the server default. |
 | `OpenAiReasonEffortAlwaysOn` (no `None`) | `Astra62`, `Sol62`, `Astra6`, `Sol61`, `Cyber6` | Reasoning effort `none` → 400. |
 | `Grok47.ReasonType` etc. (no `Max`; no `None` on 4.5–4.7; no `Extra` on 4.5) | `Grok43`, `Grok45`, `Grok46`, `Grok47` | Levels xAI does not accept → 400. |
 | `ToolStepReasoning = true` with `Reason` above `High` (analyzer **ZAI001**) | `Sonnet55` | Tool-step reasoning at `xhigh` / `max` → 400. Runtime values are checked before sending. |
-| `Temperature`, `TopP` (`[Obsolete(error: true)]`) | `Opus47`, `Opus48`, `Opus5`, `Opus55`, `Sonnet5`, `Sonnet55`, `Fable5`, `Fable51`, `Fable52`, `Mythos5`, `Mythos51`, `Mythos52` | Non-default sampling parameters → 400. A value set through `ITextLlm` is not sent. |
+| `Temperature`, `TopP` (`[Obsolete(error: true)]`) | `Opus47`, `Opus48`, `Opus5`, `Opus55`, `Opus56`, `Sonnet5`, `Sonnet55`, `Sonnet56`, `Fable5`, `Fable51`, `Fable52`, `Mythos5`, `Mythos51`, `Mythos52` | Non-default sampling parameters → 400. A value set through `ITextLlm` is not sent. |
 
 ## Fast mode (`IFast`)
 
@@ -357,7 +360,7 @@ One property, three providers — each provider's own wire spelling is handled f
 
 | Models | On the wire | Premium | Notes |
 | :--- | :--- | :--- | :--- |
-| `Opus55`, `Opus5`, `Opus48` | `speed: "fast"` (+ fast-mode beta header) | 2× input and output | Needs fast-mode access on the account (research preview, first-party API only). Anthropic removes fast mode for `Opus48` on 30 November 2026. |
+| `Opus55`, `Opus5`, `Opus48` | `speed: "fast"` (+ fast-mode beta header) | 2× input and output | Needs fast-mode access on the account (research preview, first-party API only). Anthropic removes fast mode for `Opus48` on 30 November 2026. `Opus56` has no fast mode on the Claude API (only on Google-managed Vertex AI), so keep `Opus55` where fast mode matters. |
 | `Fable52`, `Mythos52` | `speed: "fast"` | 2× input and output ($16 / $80 per MTok) | Messages API on the Claude API; not on Batch. |
 | `Astra62`, `Sol62`, `Astra6`, `Sol61`, `Sol6`, `Terra61`, `Luna6`, `Sol56`, `Terra56`, `Luna56` | `service_tier: "fast"` | 2× on input, cached input and output | OpenAI fast mode (renamed from priority processing). Up to ~2.5× output tokens/sec and steadier latency. Not available for Batch, fine-tuned models or embeddings. |
 | `Grok47`, `Grok46` | `service_tier: "priority"` | 2× on every token type | xAI Priority Processing — higher scheduling priority (lower TTFT and inter-token latency) when xAI is under load. |
@@ -435,7 +438,7 @@ on with the `Cache` property — it is **off by default** (`Cache.None`).
 using Zonit.Extensions.Ai.Anthropic;   // the Cache enum
 
 await ai.Agent(
-        new Opus55 { Cache = Cache.FiveMinutes },  // None | FiveMinutes | OneHour
+        new Opus56 { Cache = Cache.FiveMinutes },  // None | FiveMinutes | OneHour
         new ResearchPrompt { Topic = "EU AI Act" })
     .AddTool<SearchTool>()
     .RunAsync();

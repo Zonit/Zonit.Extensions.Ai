@@ -28,7 +28,7 @@ IAiProvider ai = /* injected */;
 var answer = await ai.GenerateAsync(new GPT5(), "Summarise the CAP theorem in one sentence.");
 
 // Typed, structured output (JSON Schema generated for you)
-var review = await ai.GenerateAsync(new Sonnet55(), new CodeReviewPrompt { Diff = diff });
+var review = await ai.GenerateAsync(new Sonnet56(), new CodeReviewPrompt { Diff = diff });
 Console.WriteLine(review.Value.Severity);     // strongly typed
 Console.WriteLine(review.MetaData.TotalCost); // cost, already computed
 ```
@@ -208,7 +208,7 @@ stops you from, for example, asking an embedding model to generate an image.
 | `IVideoLlm`     | Video generation |
 | `IFast`         | Opt-in fast inference tier (premium pricing) |
 
-Concrete model classes (`GPT5`, `Sonnet55`, `GPTImage15`, `TextEmbedding3Large`) ship inside each
+Concrete model classes (`GPT5`, `Sonnet56`, `GPTImage15`, `TextEmbedding3Large`) ship inside each
 provider package and evolve with the providers. Discover them through IntelliSense or the
 package's `Llm/` folder; each class carries its own context window, pricing and supported
 endpoints. This README lists no model tables, because they go stale every release.
@@ -309,7 +309,7 @@ Console.WriteLine(reply.Value); // "4"
 
 // Structured. SentimentResponse is filled from the model's JSON.
 Result<SentimentResponse> r = await ai.GenerateAsync(
-    new Sonnet55(),
+    new Sonnet56(),
     new SentimentPrompt { Text = "I love this!" });
 
 Console.WriteLine(r.Value.Sentiment);  // "positive"
@@ -462,7 +462,7 @@ using Zonit.Extensions.Ai.Anthropic;   // the Cache enum
 
 // Agents, chat loops and any repeated-prefix calls benefit most.
 var result = await ai.Agent(
-        new Opus55 { Cache = Cache.FiveMinutes },    // None (default) | FiveMinutes | OneHour
+        new Opus56 { Cache = Cache.FiveMinutes },    // None (default) | FiveMinutes | OneHour
         new ResearchPrompt { Topic = "EU AI Act" })
     .AddTool<SearchTool>()
     .AddTool<SaveNoteTool>()
@@ -502,7 +502,7 @@ var history = new ChatMessage[]
 };
 
 var result = await ai.ChatAsync(
-    new Sonnet55(),
+    new Sonnet56(),
     new HelpdeskPrompt { Product = "Zonit.Ai" },   // system instruction
     history);
 
@@ -767,7 +767,7 @@ no plumbing on your side.
 `.RunStreamAsync()` emits a sealed `AgentEvent` hierarchy so you can drive a live UI:
 
 ```csharp
-await foreach (var evt in ai.Agent(new Sonnet55(), prompt).AddTool<SaveNoteTool>().RunStreamAsync())
+await foreach (var evt in ai.Agent(new Sonnet56(), prompt).AddTool<SaveNoteTool>().RunStreamAsync())
 {
     switch (evt)
     {

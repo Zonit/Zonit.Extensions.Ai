@@ -44,7 +44,7 @@ public class TranslatePromptLiveSmokeTests
         var ai = Build("ANTHROPIC", (s, key) => s.AddAiAnthropic(key));
         if (ai is null) return;
 
-        AssertPolish(await Translate(ai, new Sonnet55(), "pl"));
+        AssertPolish(await Translate(ai, new Sonnet56(), "pl"));
     }
 
     private async Task<string> Translate(IAiProvider ai, ILlm llm, string target)
