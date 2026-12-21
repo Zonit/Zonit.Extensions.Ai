@@ -1,12 +1,43 @@
 name: Build and Publish NuGet
 
+# Publishes with nuget.org Trusted Publishing: no API key is stored. The policy on nuget.org names this
+# repository and this file (PublishNuGet.yml); vars.NUGET_USER is the nuget.org account that created it.
+
 on:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: build and pack, push nothing, print the GitHub Release that would be created'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
 
 jobs:
-  publish:
+  pack:
     uses: Zonit/.github/.github/workflows/reusable-publish-nuget.yml@master
     with:
       source_directory: 'Source'
-    secrets:
-      NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+
+  # nuget.org accepts the OIDC token only from a job defined in this file, so the push runs here.
+  push:
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: Zonit/.github/actions/nuget-push@master
+        with:
+          user: ${{ vars.NUGET_USER }}
+          dry_run: ${{ inputs.dry_run }}
+
+  # The GitHub Release for what the push job published: tag v{version}, the package files attached.
+  release:
+    needs: push
+    uses: Zonit/.github/.github/workflows/reusable-release-nuget.yml@master
+    permissions:
+      contents: write
+    with:
+      dry_run: ${{ inputs.dry_run }}
